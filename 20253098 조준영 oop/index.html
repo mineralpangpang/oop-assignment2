@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 북중미 월드컵 대한민국 선수단</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #111827;
+      background: #f4f7f5;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand h1 {
+      font-size: 34px;
+      letter-spacing: -0.8px;
+      color: #0f172a;
+    }
+
+    .brand p {
+      margin-top: 6px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .student-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .student-meta span {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .oop-btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      background: #0f172a;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .oop-btn:hover {
+      transform: translateY(-2px);
+      background: #1e293b;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #e2e8f0;
+      border-radius: 26px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-header {
+      padding: 22px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-header h2 {
+      font-size: 22px;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+
+    .card-header p {
+      margin-top: 6px;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #166534;
+      background: #dcfce7;
+      white-space: nowrap;
+    }
+
+    .pitch-wrap {
+      padding: 22px;
+    }
+
+    .pitch {
+      position: relative;
+      min-height: 680px;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.06) 50%, transparent 50%),
+        linear-gradient(180deg, #15803d 0%, #166534 100%);
+      background-size: 110px 100%;
+      border: 2px solid #bbf7d0;
+      box-shadow: inset 0 0 65px rgba(0,0,0,0.22);
+    }
+
+    .pitch::before {
+      content: "";
+      position: absolute;
+      inset: 26px;
+      border: 2px solid rgba(255,255,255,0.55);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    .pitch::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.48);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .half-line {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      top: 50%;
+      height: 2px;
+      background: rgba(255,255,255,0.48);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .player {
+      position: absolute;
+      width: 128px;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      z-index: 3;
+    }
+
+    .magnet {
+      padding: 12px 10px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.95);
+      border: 2px solid rgba(255,255,255,0.7);
+      box-shadow: 0 14px 25px rgba(0,0,0,0.18);
+      transition: 0.18s ease;
+    }
+
+    .player:hover .magnet {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    }
+
+    .player.active .magnet {
+      border-color: #facc15;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.25), 0 18px 35px rgba(0,0,0,0.28);
+    }
+
+    .num {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #0f172a;
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .p-name {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .p-pos {
+      margin-top: 4px;
+      text-align: center;
+      color: #16a34a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .info-panel {
+      padding: 24px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .selected-role {
+      color: #16a34a;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .selected-name {
+      font-size: 34px;
+      letter-spacing: -0.8px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .selected-desc {
+      color: #475569;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 88px 1fr 48px 74px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .bar {
+      height: 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #16a34a, #84cc16);
+    }
+
+    .level {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .level-world {
+      color: #065f46;
+      background: #d1fae5;
+    }
+
+    .level-good {
+      color: #854d0e;
+      background: #fef3c7;
+    }
+
+    .level-normal {
+      color: #334155;
+      background: #e2e8f0;
+    }
+
+    .level-bad {
+      color: #7f1d1d;
+      background: #fee2e2;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: #ecfdf5;
+      color: #14532d;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.18s;
+      border: 1px solid #bbf7d0;
+    }
+
+    .action-btn:hover {
+      background: #dcfce7;
+      transform: translateY(-2px);
+    }
+
+    .action-btn strong {
+      display: block;
+      font-size: 16px;
+      color: #14532d;
+      margin-bottom: 4px;
+      letter-spacing: -0.2px;
+    }
+
+    .action-btn span {
+      display: block;
+      font-size: 13px;
+      color: #166534;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .action-btn small {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 145px;
+      line-height: 1.7;
+    }
+
+    .result strong {
+      display: block;
+      color: #bef264;
+      margin-bottom: 8px;
+    }
+
+    .recent {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .recent h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .recent-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .recent-item {
+      padding: 11px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 10;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(780px, 100%);
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .modal h2 {
+      font-size: 26px;
+      color: #0f172a;
+    }
+
+    .modal p {
+      color: #475569;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .close {
+      border: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .tree {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .tree-box {
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      background: #f8fafc;
+      text-align: center;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .class-node {
+      width: 100%;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .class-node:hover,
+    .class-node.active {
+      background: #ecfdf5;
+      border-color: #22c55e;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.16);
+    }
+
+    .oop-demo {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    .oop-demo strong {
+      display: block;
+      color: #bef264;
+      margin-bottom: 6px;
+    }
+
+    .tree-arrow {
+      text-align: center;
+      color: #16a34a;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .tree-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .tree-grid .tree-box {
+      font-size: 13px;
+      padding: 13px 8px;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .info-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 16px;
+      }
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .brand h1 {
+        font-size: 28px;
+      }
+      .pitch {
+        min-height: 620px;
+      }
+      .player {
+        width: 108px;
+      }
+      .p-name {
+        font-size: 12px;
+      }
+      .p-pos {
+        font-size: 10px;
+      }
+      .tree-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <h1>2026 북중미 월드컵 대한민국 선수단</h1>
+        <p>4-2-3-1 포메이션에서 선수를 눌러보면, 포지션마다 어떤 역할을 하는지 바로 확인할 수 있습니다.</p>
+        <div class="student-meta">
+          <span>학번 20253098</span>
+          <span>성명 조준영</span>
+          <span>분반 목요일 4:30 수업</span>
+        </div>
+      </div>
+      <button class="oop-btn" onclick="openModal()">OOP 구조 보기</button>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>전술 보드</h2>
+            <p>선수 카드를 눌러 역할을 확인해보세요.</p>
+          </div>
+          <span class="pill">4-2-3-1</span>
+        </div>
+        <div class="pitch-wrap">
+          <div class="pitch" id="pitch">
+            <div class="half-line"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card info-panel">
+        <div class="selected-role" id="selectedRole">선수 선택 전</div>
+        <h2 class="selected-name" id="selectedName">선수를 선택해주세요</h2>
+        <p class="selected-desc" id="selectedDesc">
+          왼쪽 전술 보드에서 선수를 누르면 포지션, 능력치, 역할 설명이 여기에 표시됩니다.
+        </p>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="actions">
+          <button class="action-btn" onclick="runAction('profile')" title="Player.profile() 메서드 호출">
+            <strong>profile()</strong>
+            <span>선수 기본 정보 보기</span>
+            <small>이름, 등번호, 능력치를 보여줍니다</small>
+          </button>
+          <button class="action-btn" onclick="runAction('analyze')" title="각 포지션 클래스에서 오버라이딩된 analyze() 메서드 호출">
+            <strong>analyze()</strong>
+            <span>포지션별 역할 보기</span>
+            <small>포지션 클래스마다 다른 설명이 나옵니다</small>
+          </button>
+          <button class="action-btn" onclick="runAction('instruction')" title="각 포지션 클래스에서 오버라이딩된 instruction() 메서드 호출">
+            <strong>instruction()</strong>
+            <span>전술 지시 보기</span>
+            <small>같은 버튼이어도 선수 클래스에 따라 결과가 달라집니다</small>
+          </button>
+        </div>
+
+        <div class="result" id="resultBox">
+          <strong>아직 선택한 선수가 없습니다.</strong>
+          먼저 왼쪽 전술 보드에서 선수를 하나 선택해주세요.
+        </div>
+
+        <div class="recent">
+          <h3>최근 분석 기록</h3>
+          <div class="recent-list" id="recentList">
+            <div class="recent-item">선수를 분석하면 여기에 기록이 남습니다.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalByBackdrop(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2>웹앱에 적용한 OOP 구조</h2>
+          <p>
+            과제 1에서 만들었던 선수 OOP 구조를 웹앱 형태로 옮겼습니다. 화면의 선수 카드는 각각 포지션 클래스에서 만들어진 객체이고,
+            analyze(), instruction() 버튼을 누르면 선택한 객체의 클래스에 맞는 결과가 출력되도록 했습니다.
+          </p>
+        </div>
+        <button class="close" onclick="closeModal()">닫기</button>
+      </div>
+
+      <div class="tree">
+        <div class="tree-box">PlayerADT<br><small>선수라면 공통으로 가져야 할 틀</small></div>
+        <div class="tree-arrow">↓</div>
+        <div class="tree-box">Player<br><small>공통 정보와 기본 기능을 담은 클래스</small></div>
+        <div class="tree-arrow">↓</div>
+        <div class="tree-grid">
+          <button class="tree-box class-node" onclick="showClassDemo('Striker')">Striker</button>
+          <button class="tree-box class-node" onclick="showClassDemo('Winger')">Winger</button>
+          <button class="tree-box class-node" onclick="showClassDemo('AttackingMidfielder')">AttackingMidfielder</button>
+          <button class="tree-box class-node" onclick="showClassDemo('CentralMidfielder')">CentralMidfielder</button>
+          <button class="tree-box class-node" onclick="showClassDemo('DefensiveMidfielder')">DefensiveMidfielder</button>
+          <button class="tree-box class-node" onclick="showClassDemo('FullBack')">FullBack</button>
+          <button class="tree-box class-node" onclick="showClassDemo('CenterBack')">CenterBack</button>
+          <button class="tree-box class-node" onclick="showClassDemo('Goalkeeper')">Goalkeeper</button>
+        </div>
+      </div>
+
+      <div class="oop-demo" id="oopDemo">
+        <strong>클래스 노드 클릭 예시</strong>
+        아래 포지션 클래스 박스를 클릭하면 같은 analyze() 메서드가 클래스별로 다르게 실행되는 예시를 확인할 수 있습니다.
+      </div>
+
+      <p>
+        예를 들어 같은 analyze() 버튼을 눌러도 공격수는 득점 장면을 만드는 쪽으로, 미드필더는 연결과 조율 쪽으로 설명됩니다.
+        수비수는 차단과 수비 라인 관리, 골키퍼는 선방과 후방 빌드업 중심으로 결과가 나옵니다.
+        같은 이름의 메서드를 호출해도 클래스마다 다른 내용이 나오는 점을 보여주려고 했습니다.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    class PlayerADT {
+      constructor(name, number, position, stats, x, y) {
+        if (new.target === PlayerADT) {
+          throw new Error("PlayerADT는 직접 객체를 만들 수 없는 공통 설계입니다.");
+        }
+        this.name = name;
+        this.number = number;
+        this.position = position;
+        this.stats = stats;
+        this.x = x;
+        this.y = y;
+      }
+      profile() { throw new Error("profile() 구현 필요"); }
+      analyze() { throw new Error("analyze() 구현 필요"); }
+      instruction() { throw new Error("instruction() 구현 필요"); }
+    }
+
+    class Player extends PlayerADT {
+      profile() {
+        const statSummary = Object.entries(this.stats)
+          .map(([key, value]) => `${key} ${value}`)
+          .join(" · ");
+
+        return {
+          title: "선수 정보",
+          text: `${this.name} 선수는 등번호 ${this.number}번의 ${this.position}입니다.<br><br>
+          능력치는 ${statSummary}로 설정했습니다.<br><br>
+          선수마다 포지션과 능력치가 다르기 때문에 같은 profile() 버튼을 눌러도 선택한 선수에 맞는 정보가 나오도록 만들었습니다.`
+        };
+      }
+    }
+
+    class Striker extends Player {
+      analyze() {
+        return {
+          title: "스트라이커 역할 분석",
+          text: `${this.name}는 최전방에서 득점 기회를 가장 많이 노리는 선수입니다.<br><br>
+          상대 센터백 사이 공간을 찾아 움직이고, 박스 안에서는 빠르게 슈팅까지 가져가는 역할을 맡습니다.<br><br>
+          공이 없을 때도 가만히 있는 것이 아니라 전방 압박을 해주고, 2선 선수들이 들어올 공간을 만들어주는 역할도 필요합니다.`
+        };
+      }
+      instruction() {
+        return {
+          title: "전술 지시",
+          text: `${this.name}는 중앙 수비수 사이 공간을 계속 노리고, 측면에서 크로스가 올라올 때는 빠르게 문전으로 들어가는 움직임이 중요합니다.<br><br>
+          직접 공을 받지 못하더라도 수비수를 끌고 움직이면 손흥민, 이강인, 이재성 같은 2선 선수들이 더 편하게 슈팅이나 패스를 시도할 수 있습니다.`
+        };
+      }
+    }
+
+    class Winger extends Player {
+      analyze() {
+        return {
+          title: "윙어 역할 분석",
+          text: `${this.name}는 측면에서 공격을 넓게 만들어주는 선수입니다.<br><br>
+          상대 풀백과 1대1 상황을 만들고, 드리블이나 침투로 수비 라인을 흔드는 역할을 합니다.<br><br>
+          상황에 따라 바깥쪽으로 빠져 크로스를 올릴 수도 있고, 안쪽으로 들어와 직접 슈팅을 노릴 수도 있습니다.`
+        };
+      }
+      instruction() {
+        return {
+          title: "전술 지시",
+          text: `${this.name}는 상대 풀백 뒤쪽 공간을 자주 노리는 것이 좋습니다.<br><br>
+          공을 잡았을 때는 무조건 한 가지 선택만 하는 게 아니라, 드리블 돌파·컷인 슈팅·크로스 중 가장 좋은 선택을 해야 합니다. 반대쪽에서 공격이 전개될 때는 박스 안으로 들어가 득점 기회를 노리는 움직임도 필요합니다.`
+        };
+      }
+    }
+
+    class AttackingMidfielder extends Player {
+      analyze() {
+        return {
+          title: "공격형 미드필더 역할 분석",
+          text: `${this.name}는 공격수 바로 아래에서 공격을 이어주는 역할을 합니다.<br><br>
+          상대 수비와 미드필더 사이의 빈 공간에서 공을 받고, 전방 선수에게 패스를 넣거나 직접 2선 침투를 시도할 수 있습니다.<br><br>
+          이 위치에서 잘 움직여주면 스트라이커와 윙어가 더 좋은 타이밍에 공을 받을 수 있습니다.`
+        };
+      }
+      instruction() {
+        return {
+          title: "전술 지시",
+          text: `${this.name}는 상대 수비형 미드필더 뒤쪽 공간을 찾아 계속 움직이는 것이 중요합니다.<br><br>
+          공을 잡았을 때 오래 끌기보다는 공격수에게 빠르게 연결하거나, 윙어가 안쪽으로 들어오는 타이밍에 맞춰 연계 플레이를 해주는 것이 좋습니다.`
+        };
+      }
+    }
+
+    class DefensiveMidfielder extends Player {
+      analyze() {
+        return {
+          title: "수비형 미드필더 역할 분석",
+          text: `${this.name}는 수비진 앞에서 팀의 균형을 잡아주는 선수입니다.<br><br>
+          상대가 공격을 시작할 때 패스 길목을 먼저 막아주고, 수비수들이 바로 압박받지 않도록 중원에서 위험을 줄여야 합니다.<br><br>
+          공을 빼앗은 뒤에는 무리하게 드리블하기보다 가까운 동료에게 안정적으로 연결하는 것이 중요합니다.`
+        };
+      }
+      instruction() {
+        return {
+          title: "전술 지시",
+          text: `${this.name}는 수비 라인 앞 공간을 쉽게 비우지 않는 것이 중요합니다.<br><br>
+          상대 공격형 미드필더가 어디로 움직이는지 계속 확인하고, 우리 팀 풀백이 올라갔을 때는 비는 측면 공간까지 같이 커버해야 합니다. 역습 상황에서는 가장 먼저 패스 길목을 막아주는 역할이 필요합니다.`
+        };
+      }
+    }
+
+    class CentralMidfielder extends Player {
+      analyze() {
+        return {
+          title: "중앙 미드필더 역할 분석",
+          text: `${this.name}는 경기 흐름을 잡아주는 중앙 미드필더입니다.<br><br>
+          수비에서 공격으로 넘어갈 때 공을 받아주고, 짧은 패스와 전진 패스를 상황에 맞게 선택해 팀의 공격 방향을 정합니다.<br><br>
+          이 포지션이 안정적으로 해주면 팀 전체가 급하게 공을 잃지 않고 차분하게 경기를 풀어갈 수 있습니다.`
+        };
+      }
+      instruction() {
+        return {
+          title: "전술 지시",
+          text: `${this.name}는 압박이 오기 전에 주변을 먼저 보고, 필요하면 좌우 전환 패스로 압박을 풀어줘야 합니다.<br><br>
+          기회가 보이면 전방으로 과감한 패스를 넣고, 수비할 때는 백승호와 함께 중원 간격을 좁혀주는 움직임이 필요합니다.`
+        };
+      }
+    }
+
+    class FullBack extends Player {
+      analyze() {
+        return {
+          title: "풀백 역할 분석",
+          text: `${this.name}는 측면 수비를 맡으면서, 공격할 때는 오버래핑으로 공격 숫자를 늘려주는 선수입니다.<br><br>
+          상대 윙어를 막는 수비 역할도 해야 하고, 우리 팀 윙어를 도와 측면 공격을 만들어주는 역할도 같이 합니다.<br><br>
+          특히 윙어가 안쪽으로 들어갈 때 바깥쪽 공간을 채워주면 공격 선택지가 더 많아집니다.`
+        };
+      }
+      instruction() {
+        return {
+          title: "전술 지시",
+          text: `${this.name}는 기본적으로 수비 위치를 먼저 지키고, 공격 기회가 보일 때 타이밍을 맞춰 올라가는 것이 좋습니다.<br><br>
+          너무 무리해서 올라가면 뒷공간이 비기 때문에, 반대쪽 풀백과 수비형 미드필더의 위치를 보면서 움직여야 합니다.`
+        };
+      }
+    }
+
+    class CenterBack extends Player {
+      analyze() {
+        return {
+          title: "센터백 역할 분석",
+          text: `${this.name}는 수비 라인의 중심에서 상대 공격수를 막는 선수입니다.<br><br>
+          대인 수비, 공중볼 경합, 위험 지역에서 걷어내기, 수비 라인 조율이 주요 역할입니다.<br><br>
+          센터백이 안정적으로 버텨주면 골키퍼가 바로 위기를 맞는 장면이 줄고, 팀도 더 높은 위치에서 경기를 할 수 있습니다.`
+        };
+      }
+      instruction() {
+        return {
+          title: "전술 지시",
+          text: `${this.name}는 상대 스트라이커와의 거리를 잘 유지하고, 뒷공간 침투를 항상 조심해야 합니다.<br><br>
+          공을 빼앗은 뒤에는 급하게 걷어내기만 하기보다, 가능하면 미드필더에게 연결해서 후방 빌드업을 시작하는 것이 좋습니다.`
+        };
+      }
+    }
+
+    class Goalkeeper extends Player {
+      analyze() {
+        return {
+          title: "골키퍼 역할 분석",
+          text: `${this.name}는 골문을 지키는 마지막 수비수이면서, 후방 빌드업을 시작하는 선수이기도 합니다.<br><br>
+          단순히 슈팅을 막는 것뿐 아니라 수비 라인 뒤 공간을 관리하고, 공을 잡은 뒤 짧은 패스나 긴 킥으로 공격 방향을 정합니다.<br><br>
+          골키퍼가 안정적이면 수비수들도 더 침착하게 빌드업을 할 수 있습니다.`
+        };
+      }
+      instruction() {
+        return {
+          title: "전술 지시",
+          text: `${this.name}는 상대 압박이 약할 때 센터백이나 수비형 미드필더에게 짧게 연결하는 것이 좋습니다.<br><br>
+          반대로 상대가 강하게 압박하면 무리하게 짧은 패스를 고집하기보다, 측면이나 전방으로 길게 처리해서 위험을 줄여야 합니다.`
+        };
+      }
+    }
+
+    const players = [
+      new Striker("오현규", 20, "스트라이커", { 골결정력: 76, 위치선정: 72, 몸싸움: 74, 전방압박: 84, 연계플레이: 65 }, 50, 10),
+      new Winger("손흥민", 7, "왼쪽 윙어", { 스피드: 90, 슈팅: 92, 침투: 94, 결정력: 91, 크로스: 78 }, 23, 28),
+      new AttackingMidfielder("이재성", 10, "공격형 미드필더", { 움직임: 84, 압박: 86, 연계플레이: 82, 침투패스: 78, 활동량: 85 }, 50, 31),
+      new Winger("이강인", 18, "오른쪽 윙어", { 드리블: 90, 창의성: 88, 패스: 86, 크로스: 82, 킥정확도: 84 }, 77, 28),
+      new DefensiveMidfielder("백승호", 8, "수비형 미드필더", { 전진패스: 78, 수비위치: 76, 볼탈취: 72, 태클: 70, 경기조율: 74 }, 38, 50),
+      new CentralMidfielder("황인범", 6, "중앙 미드필더", { 패스: 88, 경기조율: 86, 전진패스: 84, 활동량: 87, 압박회피: 82 }, 62, 50),
+      new FullBack("옌스", 3, "왼쪽 풀백", { 오버래핑: 88, 태클: 82, 수비복귀: 84, 스피드: 78, 크로스: 68 }, 18, 70),
+      new CenterBack("김민재", 4, "센터백", { 대인수비: 94, 몸싸움: 92, 공중볼: 88, 수비리딩: 86, 빌드업: 80 }, 39, 71),
+      new CenterBack("이한범", 15, "센터백", { 공중볼: 82, 대인수비: 78, 위치선정: 76, 빌드업: 74, 집중력: 77 }, 61, 71),
+      new FullBack("설영우", 22, "오른쪽 풀백", { 수비복귀: 82, 오버래핑: 80, 스피드: 79, 태클: 78, 크로스: 74 }, 82, 70),
+      new Goalkeeper("김승규", 1, "골키퍼", { 선방: 86, 반사신경: 84, 위치선정: 83, 수비조율: 80, 킥정확도: 74 }, 50, 89)
+    ];
+
+    let selectedPlayer = null;
+    let logCount = 0;
+
+    const pitch = document.getElementById("pitch");
+    const selectedRole = document.getElementById("selectedRole");
+    const selectedName = document.getElementById("selectedName");
+    const selectedDesc = document.getElementById("selectedDesc");
+    const statsBox = document.getElementById("stats");
+    const resultBox = document.getElementById("resultBox");
+    const recentList = document.getElementById("recentList");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const oopDemo = document.getElementById("oopDemo");
+
+    function renderPlayers() {
+      players.forEach((player, index) => {
+        const button = document.createElement("button");
+        button.className = "player";
+        button.style.left = `${player.x}%`;
+        button.style.top = `${player.y}%`;
+        button.dataset.index = index;
+        button.innerHTML = `
+          <div class="magnet">
+            <div class="num">${player.number}</div>
+            <div class="p-name">${player.name}</div>
+            <div class="p-pos">${player.position}</div>
+          </div>
+        `;
+        button.addEventListener("click", () => selectPlayer(index));
+        pitch.appendChild(button);
+      });
+    }
+
+    function selectPlayer(index) {
+      selectedPlayer = players[index];
+      document.querySelectorAll(".player").forEach(player => player.classList.remove("active"));
+      document.querySelector(`.player[data-index="${index}"]`).classList.add("active");
+
+      selectedRole.textContent = selectedPlayer.position;
+      selectedName.textContent = selectedPlayer.name;
+      selectedDesc.textContent = `${selectedPlayer.name} 선수는 ${selectedPlayer.position} 역할을 맡고 있습니다. 아래 버튼을 눌러 기본 정보, 역할 분석, 전술 지시를 확인해보세요.`;
+      renderStats(selectedPlayer.stats);
+
+      resultBox.innerHTML = `
+        <strong>${selectedPlayer.name} 선수를 선택했습니다.</strong>
+        이제 아래 버튼을 눌러보세요. 같은 버튼이어도 선수의 포지션 클래스에 따라 다른 내용이 나옵니다.
+      `;
+    }
+
+    function getStatLevel(value) {
+      if (value >= 90) return { name: "월드클래스", className: "level-world" };
+      if (value >= 80) return { name: "우수", className: "level-good" };
+      if (value >= 70) return { name: "보통", className: "level-normal" };
+      return { name: "보완 필요", className: "level-bad" };
+    }
+
+    function renderStats(stats) {
+      statsBox.innerHTML = "";
+      Object.entries(stats).forEach(([label, value]) => {
+        const level = getStatLevel(value);
+        const row = document.createElement("div");
+        row.className = "stat-row";
+        row.innerHTML = `
+          <span>${label}</span>
+          <div class="bar"><div class="bar-fill" style="width:${value}%"></div></div>
+          <span>${value}</span>
+          <span class="level ${level.className}">${level.name}</span>
+        `;
+        statsBox.appendChild(row);
+      });
+    }
+
+    function runAction(action) {
+      if (!selectedPlayer) {
+        resultBox.innerHTML = `
+          <strong>아직 선택한 선수가 없습니다.</strong>
+          먼저 왼쪽 전술 보드에서 선수를 하나 선택해주세요.
+        `;
+        return;
+      }
+
+      const output = selectedPlayer[action]();
+      resultBox.innerHTML = `
+        <strong>${output.title}</strong>
+        ${output.text}
+      `;
+      addRecent(selectedPlayer.name, output.title, output.text);
+    }
+
+    function addRecent(name, title, text) {
+      logCount++;
+      if (logCount === 1) recentList.innerHTML = "";
+      const item = document.createElement("div");
+      item.className = "recent-item";
+      item.innerHTML = `<strong>${name} · ${title}</strong><br>${text}`;
+      recentList.prepend(item);
+      while (recentList.children.length > 3) {
+        recentList.removeChild(recentList.lastChild);
+      }
+    }
+
+    function showClassDemo(className) {
+      const sample = players.find(player => player.constructor.name === className);
+      if (!sample) return;
+
+      document.querySelectorAll(".class-node").forEach(node => node.classList.remove("active"));
+      const clickedNode = [...document.querySelectorAll(".class-node")].find(node => node.textContent.trim() === className);
+      if (clickedNode) clickedNode.classList.add("active");
+
+      const output = sample.analyze();
+      oopDemo.innerHTML = `
+        <strong>${className}.analyze() 실행 예시</strong>
+        ${sample.name} 객체는 ${className} 클래스로 만들어진 선수입니다.<br><br>
+        그래서 같은 analyze()를 실행해도 ${className}에 맞는 설명이 아래처럼 나옵니다.<br><br>
+        ${output.text}
+      `;
+    }
+
+    function openModal() {
+      modalBackdrop.classList.add("show");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("show");
+    }
+
+    function closeModalByBackdrop(event) {
+      if (event.target === modalBackdrop) closeModal();
+    }
+
+    renderPlayers();
+  </script>
+</body>
+</html>
